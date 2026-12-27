@@ -1,33 +1,62 @@
-# Fluxo mais básico de todos
-# 1. adicionar tarefa
-# 2. visualizar tarefa
-# 3. concluir tarefa
+lista_tarefas = []
 
-id_tarefa = 0
-descricao_tarefa = str(input('Insira aqui sua tarefa: '))
-estado_tarefa = 'Pendente'
+encerrar_programa = False
 
-print(f"""{'-=' * 26}
-|{'---------- MENU ----------':^50}|
+while not encerrar_programa:
+    print(f"""{'-=' * 26}
+|{'MENU':^50}|
 |{'TO-DO LIST':^50}|
-|{'-' * 26:^50}|
 |{'-=' * 25}|
 |{' ' * 50}|
-|{'  [ 1 ] Visualizar Lista de Tarefas':<50}|
-|{'  [ 2 ] Concluir Tarefa':<50}|
+|{'  [ 1 ] Adionar Tarefa':<50}|
+|{'  [ 2 ] Visualizar Lista de Tarefas':<50}|
+|{'  [ 3 ] Concluir Tarefa':<50}|
+|{'  [ 4 ] Excluir Tarefa':<50}|
+|{'  [ 5 ] Sair do Programa':<50}|
 |{' ' * 50}|
-{'-=' * 26}
-""")
+{'-=' * 26}""")
 
-# Como encurto isso?
-# {'---------- MENU ----------':^50}
+    opcao_user = int(input('Sua Opção: '))
+    print(f'{'-=' * 26}')
 
-opcao_user = int(input('Sua Opção: '))
-print(f'{'-=' * 25}')
+    match opcao_user:
+        case 1:
+            id_tarefa = len(lista_tarefas)
+            descricao_tarefa = str(input('\nInsira aqui sua tarefa: '))
+            print()
+            estado_tarefa = 'Pendente'
 
-match opcao_user:
-    case 1:
-        print(f'[ ] {descricao_tarefa} - Estado: {estado_tarefa}')
-    case 2:
-        estado_tarefa = 'Concluída'
-        print(f'[x] {descricao_tarefa} - Estado: {estado_tarefa}')
+            lista_tarefas.append(
+                {
+                    'id_tarefa': id_tarefa,
+                    'descricao_tarefa': descricao_tarefa,
+                    'estado_tarefa': estado_tarefa
+                }
+            )
+
+        case 2:
+            print(f'\n{'-=' * 26}')
+            print(f'|{'LISTA DE TAREFAS':^50}|')
+            print(f'{'-=' * 26}')
+            for i in range(0, len(lista_tarefas)):
+                marca_estado = ''
+                if 'Concluída' in lista_tarefas[i]['estado_tarefa']:
+                    marca_estado = 'x'
+                else:
+                    marca_estado = ' '
+                    
+                print(f'\n[{marca_estado}] {lista_tarefas[i]['descricao_tarefa']} - Estado: {lista_tarefas[i]['estado_tarefa']}', end='')
+                print(f' - Id: {lista_tarefas[i]['id_tarefa']}')
+            print(f'\n{'-=' * 26}')
+            print()
+
+        case 3:
+            id_tarefa = int(input('Id da Tarefa a ser Concluída: '))
+            lista_tarefas[id_tarefa]['estado_tarefa'] = 'Concluída'
+
+        case 4:
+            id_tarefa = int(input('Id da Tarefa a ser Excluída: '))
+            lista_tarefas.pop(id_tarefa)
+
+        case 5:
+            encerrar_programa = True
