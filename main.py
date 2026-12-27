@@ -12,7 +12,7 @@ while not encerrar_programa:
 |{' ' * 50}|
 |{'  [ 1 ] Adionar Tarefa':<50}|
 |{'  [ 2 ] Visualizar Lista de Tarefas':<50}|
-|{'  [ 3 ] Concluir Tarefa':<50}|
+|{'  [ 3 ] Editar Tarefa':<50}|
 |{'  [ 4 ] Excluir Tarefa':<50}|
 |{'  [ 5 ] Sair do Programa':<50}|
 |{' ' * 50}|
@@ -55,8 +55,48 @@ while not encerrar_programa:
             print()
 
         case 3:
-            id_tarefa = int(input('Id da Tarefa a ser Concluída: '))
-            lista_tarefas[id_tarefa - quant_exclusoes]['estado_tarefa'] = 'Concluída'
+            print(f"""\n{'-=' * 26}
+|{'MENU DE EDIÇÃO':^50}|
+{'-=' * 26}
+|{' ' * 50}|
+|{'  [ 1 ] Alterar Estado da Tarefa':<50}|
+|{'  [ 2 ] Alterar Descrição da Tarefa':<50}|
+|{' ' * 50}|
+{'-=' * 26}""")
+
+            opcao_user = int(input('Sua Opção: '))
+            print(f'{'-=' * 26}')
+
+            match opcao_user:
+                case 1:
+                    id_tarefa = int(input('Id da Tarefa que deseja concluir: '))
+                    lista_tarefas[id_tarefa - quant_exclusoes]['estado_tarefa'] = 'Concluída'
+
+                    print(f"""\n{'-=' * 26}
+|{'Selecione o Estadi da Tarefa':^50}|
+{'-=' * 26}
+|{' ' * 50}|
+|{'  [ 1 ] Concluído':<50}|
+|{'  [ 2 ] Pendente':<50}|
+|{' ' * 50}|
+{'-=' * 26}""")
+
+                    opcao_user = int(input('Sua Opção: '))
+                    print(f'{'-=' * 26}')
+
+                    match opcao_user:
+                        case 1:
+                            lista_tarefas[id_tarefa - quant_exclusoes]['estado_tarefa'] = 'Concluído'
+
+                        case 2:
+                            lista_tarefas[id_tarefa - quant_exclusoes]['estado_tarefa'] = 'Pendente'    
+
+                case 2:
+                    id_tarefa = int(input('Id da Tarefa que deseja alterar: '))
+                    descricao_tarefa = str(input('\nInsira aqui sua tarefa: '))
+                    print()
+
+                    lista_tarefas[id_tarefa - quant_exclusoes]['descricao_tarefa'] = descricao_tarefa
 
         case 4:
             id_tarefa = int(input('Id da Tarefa a ser Excluída: '))
