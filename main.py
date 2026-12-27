@@ -1,6 +1,8 @@
 lista_tarefas = []
 
 encerrar_programa = False
+index_tarefa = 0
+quant_exclusoes = 0
 
 while not encerrar_programa:
     print(f"""{'-=' * 26}
@@ -21,7 +23,7 @@ while not encerrar_programa:
 
     match opcao_user:
         case 1:
-            id_tarefa = len(lista_tarefas)
+            id_tarefa = index_tarefa
             descricao_tarefa = str(input('\nInsira aqui sua tarefa: '))
             print()
             estado_tarefa = 'Pendente'
@@ -33,6 +35,8 @@ while not encerrar_programa:
                     'estado_tarefa': estado_tarefa
                 }
             )
+
+            index_tarefa += 1
 
         case 2:
             print(f'\n{'-=' * 26}')
@@ -52,11 +56,12 @@ while not encerrar_programa:
 
         case 3:
             id_tarefa = int(input('Id da Tarefa a ser Concluída: '))
-            lista_tarefas[id_tarefa]['estado_tarefa'] = 'Concluída'
+            lista_tarefas[id_tarefa - quant_exclusoes]['estado_tarefa'] = 'Concluída'
 
         case 4:
             id_tarefa = int(input('Id da Tarefa a ser Excluída: '))
             lista_tarefas.pop(id_tarefa)
+            quant_exclusoes += 1
 
         case 5:
             encerrar_programa = True
