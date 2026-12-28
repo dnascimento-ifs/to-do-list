@@ -1,0 +1,25 @@
+{
+    "livros": [
+        {
+            "titulo": "A Revolução dos Bichos",
+            "autor": "George Orwell",
+            "ano_publicacao": 1945,
+            "genero": "Ficção Política",
+            "editora": "Companhia das Letras"
+        },
+        {
+            "titulo": "1984",
+            "autor": "George Orwell",
+            "ano_publicacao": 1949,
+            "genero": "Ficção Distópica",
+            "editora": "Companhia das Letras"
+        },
+        {
+            "titulo": "Dom Quixote",
+            "autor": "Miguel de Cervantes",
+            "ano_publicacao": 1605,
+            "genero": "Romance",
+            "editora": "Editora Nova Fronteira"
+        }
+    ]
+}
