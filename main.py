@@ -58,8 +58,7 @@ while not encerrar_programa:
                 else:
                     marca_estado = ' '
                     
-                print(f'\n[{marca_estado}] {lista_tarefas[i]['descricao_tarefa']} - Estado: {lista_tarefas[i]['estado_tarefa']}', end='')
-                print(f' - Id: {lista_tarefas[i]['id_tarefa']}')
+                print(f'\n{lista_tarefas[i]['id_tarefa']} - [{marca_estado}] {lista_tarefas[i]['descricao_tarefa']}')
             print(f'\n{'-=' * 26}')
             print()
             print()
