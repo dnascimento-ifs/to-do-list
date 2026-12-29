@@ -1,17 +1,15 @@
 from json import load
 from salvar import salvar
 
-lista_tarefas = []
-
-salvar('lista_tarefas.json', lista_tarefas)
-
 with open('lista_tarefas.json', 'r', encoding='utf-8') as arq:
     copia_json = load(arq)
-
 lista_tarefas = copia_json
 
 encerrar_programa = False
-index_tarefa = 0
+
+with open('index.json', 'r', encoding='utf-8') as i:
+    index = load(i)
+index_tarefa = index
 
 while not encerrar_programa:
     print(f"""{'-=' * 26}
@@ -19,7 +17,7 @@ while not encerrar_programa:
 |{'TO-DO LIST':^50}|
 |{'-=' * 25}|
 |{' ' * 50}|
-|{'  [ 1 ] Adionar Tarefa':<50}|
+|{'  [ 1 ] Adicionar Tarefa':<50}|
 |{'  [ 2 ] Visualizar Lista de Tarefas':<50}|
 |{'  [ 3 ] Editar Tarefa':<50}|
 |{'  [ 4 ] Excluir Tarefa':<50}|
@@ -32,7 +30,7 @@ while not encerrar_programa:
 
     match opcao_user:
         case 1:
-            id_tarefa = index_tarefa
+            id_tarefa = index_tarefa['index']
             descricao_tarefa = str(input('\nInsira aqui sua tarefa: '))
             print()
             estado_tarefa = 'Pendente'
@@ -45,8 +43,9 @@ while not encerrar_programa:
                 }
             )
 
-            index_tarefa += 1
+            index_tarefa['index'] += 1
             salvar('lista_tarefas.json', lista_tarefas)
+            salvar('index.json', index_tarefa)
 
         case 2:
             print(f'\n\n{'-=' * 26}')
@@ -64,8 +63,6 @@ while not encerrar_programa:
             print(f'\n{'-=' * 26}')
             print()
             print()
-
-            salvar('lista_tarefas.json', lista_tarefas)
 
         case 3:
             print(f"""\n{'-=' * 26}
