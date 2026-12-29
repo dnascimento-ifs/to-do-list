@@ -1,4 +1,14 @@
+from json import load
+from salvar import salvar
+
 lista_tarefas = []
+
+salvar('lista_tarefas.json', lista_tarefas)
+
+with open('lista_tarefas.json', 'r', encoding='utf-8') as arq:
+    copia_json = load(arq)
+
+lista_tarefas = copia_json
 
 encerrar_programa = False
 index_tarefa = 0
@@ -36,6 +46,7 @@ while not encerrar_programa:
             )
 
             index_tarefa += 1
+            salvar('lista_tarefas.json', lista_tarefas)
 
         case 2:
             print(f'\n\n{'-=' * 26}')
@@ -53,6 +64,8 @@ while not encerrar_programa:
             print(f'\n{'-=' * 26}')
             print()
             print()
+
+            salvar('lista_tarefas.json', lista_tarefas)
 
         case 3:
             print(f"""\n{'-=' * 26}
@@ -103,11 +116,16 @@ while not encerrar_programa:
                         if tarefa['id_tarefa'] == id_tarefa:
                             tarefa['descricao_tarefa'] = descricao_tarefa
 
+            salvar('lista_tarefas.json', lista_tarefas)
+
         case 4:
             id_tarefa = int(input('Id da Tarefa a ser Excluída: '))
             for tarefa in lista_tarefas:
                 if tarefa['id_tarefa'] == id_tarefa:
                     lista_tarefas.remove(tarefa)
 
+            salvar('lista_tarefas.json', lista_tarefas)
+
         case 5:
             encerrar_programa = True
+            salvar('lista_tarefas.json', lista_tarefas)
